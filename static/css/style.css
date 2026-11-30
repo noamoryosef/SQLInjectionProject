@@ -130,6 +130,24 @@ input::placeholder {
     background: #3156c9;
 }
 
+.scanner-entry-link {
+    display: block;
+    margin-top: 14px;
+    padding: 11px 12px;
+    border: 1px solid #4169e1;
+    border-radius: 8px;
+    color: #bfdbfe;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.scanner-entry-link:hover {
+    background: #1d3a63;
+}
+
 /* Error message */
 .error-message {
     margin-top: 20px;
@@ -368,6 +386,107 @@ body.dashboard-page {
 /* Space between scan result sections */
 .scan-results-card {
     margin-top: 24px;
+}
+
+.remediation-card {
+    margin-top: 24px;
+}
+
+.remediation-report {
+    padding: 28px;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.remediation-report h1,
+.remediation-report h2,
+.remediation-report h3,
+.remediation-report h4 {
+    color: #f8fafc;
+    line-height: 1.35;
+    margin: 26px 0 12px;
+}
+
+.remediation-report > :first-child {
+    margin-top: 0;
+}
+
+.remediation-report h1 {
+    margin-top: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #334155;
+    font-size: 24px;
+}
+
+.remediation-report h2 {
+    color: #93c5fd;
+    font-size: 19px;
+}
+
+.remediation-report h3,
+.remediation-report h4 {
+    color: #bfdbfe;
+    font-size: 16px;
+}
+
+.remediation-report p {
+    margin: 0 0 16px;
+}
+
+.remediation-report ul,
+.remediation-report ol {
+    margin: 0 0 18px;
+    padding-left: 25px;
+}
+
+.remediation-report li {
+    padding-left: 4px;
+    margin: 6px 0;
+}
+
+.remediation-report li::marker {
+    color: #60a5fa;
+}
+
+.remediation-report strong {
+    color: #e2e8f0;
+}
+
+.remediation-report code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #0b1425;
+    color: #7dd3fc;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+.remediation-report pre {
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    padding: 18px 20px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #0b1425;
+}
+
+.remediation-report pre code {
+    padding: 0;
+    background: transparent;
+    color: #bfdbfe;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+.remediation-report a {
+    color: #7dd3fc;
+}
+
+.remediation-error {
+    margin: 24px 28px;
+    color: #fda4af;
 }
 
 /* Dashboard navigation buttons */
@@ -624,6 +743,86 @@ body.dashboard-page {
     color: #6ee7b7;
     font-weight: 600;
 }
+
+/* SQLmap detected injection techniques */
+.technique-list {
+    margin-top: 16px;
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+.technique-list li {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.technique-list li::marker {
+    color: #f87171;
+}
+
+/* SQLmap Scanning Progress Indicator */
+
+/* Loading container */
+.scan-loading {
+    margin-top: 24px;
+    padding: 30px;
+    background: #101a2d;
+    border: 1px solid #29364e;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Keep loading indicator hidden until scanning starts */
+.scan-loading[hidden] {
+    display: none;
+}
+
+/* Animated loading spinner */
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    border: 4px solid #29364e;
+    border-top: 4px solid #60a5fa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Spinner animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Loading message */
+.scan-loading h3 {
+    color: #f8fafc;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.scan-loading p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+/* Disabled scan button */
+.login-button:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+
 
 /* Responsive summary layout */
 @media (max-width: 700px) {
