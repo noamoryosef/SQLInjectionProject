@@ -26,7 +26,40 @@ Open a terminal in the SQLInjectionProject root directory and run:
 python -m pip install -r requirements.txt
 ```
 
-## 3. Configure Environment Variables
+## 3. Install SQLmap
+
+SQLmap is an open-source SQL injection testing tool used by this project to detect vulnerabilities.
+
+### Download SQLmap
+
+1. Open the official SQLmap GitHub repository: https://github.com/sqlmapproject/sqlmap
+2. Click the green **Code** button.
+3. Select **Download ZIP**.
+4. Once the ZIP file has downloaded, extract its contents.
+5. Move the extracted folder to a location on your computer, such as `C:\Tools\sqlmap-master`.
+
+**Important:** Keep SQLmap in a separate folder outside the SQLInjectionProject directory.
+
+### Verify the Installation
+
+Open a terminal and navigate to the folder where you extracted SQLmap:
+
+```powershell
+cd C:\Tools\sqlmap-master
+```
+
+Run the following command:
+
+```powershell
+python sqlmap.py --version
+```
+
+If SQLmap is installed correctly, the terminal should display its version number.
+
+SQLmap is now ready to be used with the project. The API server will be started in a later section.
+
+
+## 4. Configure Environment Variables
 
 Create a `.env` file in the project's root directory using `.env.example` as a reference.
 
@@ -46,7 +79,7 @@ The Gemini key is used to generate a remediation report when SQLmap detects SQL 
 
 **Important:** Never commit `.env` to GitHub. Give each collaborator only the credentials they need through a private channel.
 
-## 4. Initialize the Database
+## 5. Initialize the Database
 
 If this is your first time running the project, or the database needs to be reset, run:
 
@@ -56,7 +89,7 @@ python database.py
 
 This initializes the SQLite database used by the application.
 
-## 5. Start the Flask Application
+## 6. Start the Flask Application
 
 In the project directory, run:
 
@@ -70,7 +103,7 @@ http://127.0.0.1:8000
 
 Keep this terminal running.
 
-## 6. Start the SQLmap API Server
+## 7. Start the SQLmap API Server
 
 Open a second terminal and navigate to the folder where you extracted SQLmap.
 
@@ -94,7 +127,7 @@ The SQLmap API listens locally on port `8775`.
 
 **Important:** Keep the API bound to `127.0.0.1` and do not share any secret tokens displayed when the server starts.
 
-## 7. Login Pages
+## 8. Login Pages
 
 The application provides two login endpoints:
 
@@ -126,7 +159,7 @@ This demonstrates how an improperly constructed SQL query may allow authenticati
 
 The secure login page is designed to reject SQL injection attempts.
 
-## 8. Run the SQL Injection Scanner
+## 9. Run the SQL Injection Scanner
 
 1. Make sure both Flask and the SQLmap API server are running.
 2. Open http://127.0.0.1:8000/scanner in your browser.
@@ -152,7 +185,7 @@ SQLmap's results are retrieved through its REST API and formatted by the Python 
 
 A scan with no detected vulnerabilities does not guarantee that the application is completely secure.
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 ### Flask Application Does Not Start
 
@@ -176,7 +209,7 @@ The website displays a loading indicator while scanning.
 
 The current integration has a 180-second timeout per scan.
 
-## 10. Stop the Application
+## 11. Stop the Application
 
 To stop the Flask application, press `Ctrl + C` in its terminal.
 
